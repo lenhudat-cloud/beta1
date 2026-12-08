@@ -133,6 +133,11 @@ nav.m a[aria-current="page"]{color:var(--ch);border-color:var(--ch)}
 .pgc{padding:56px 0}
 .fig{margin:0 0 28px}.fig img{display:block;max-width:100%;height:auto;border:1px solid var(--ln)}
 a.logo img{height:40px;width:auto;display:block}
+.banner{background:linear-gradient(120deg,#262626 48%,#8a1419);color:#f2f2f2;display:flex;align-items:center;min-height:clamp(440px,78vh,780px);padding:72px 0}
+.banner .w{width:100%}
+.banner .k{color:#ffa44d;font-size:15px}
+.banner h1{font-size:clamp(36px,6vw,70px);max-width:14em;color:#fff}
+.banner p.d{max-width:38em;font-size:clamp(17px,2vw,21px);color:#e6e6e6;margin:22px 0 32px}
 </style>
 </head>
 <body>
@@ -140,13 +145,7 @@ a.logo img{height:40px;width:auto;display:block}
 <header><div class="w"><a class="logo" data-t="site.name" data-img="site.logo" href="index.html">Phương Nam Energy</a><nav class="m" aria-label="Điều hướng chính"><a href="index.html" aria-current="page">Trang chủ</a><div class="dd"><a href="gioi-thieu.html">Giới thiệu</a><div class="sub"><a href="gioi-thieu.html">Lời chào</a><a href="lich-su.html">Lịch sử</a><a href="chung-nhan.html">Chứng nhận · đăng ký</a><a href="chi-duong.html">Chỉ đường</a></div></div><div class="dd"><a href="linh-vuc.html">Lĩnh vực hoạt động</a><div class="sub"><a href="linh-vuc.html#epc">EPC điện mặt trời</a><a href="linh-vuc.html#ess">ESS</a><a href="linh-vuc.html#thiet-bi">Thiết bị môi trường</a><a href="linh-vuc.html#tu-van">Tư vấn môi trường</a></div></div><a href="du-an.html">Dự án</a><a href="tin-tuc.html">Tin tức</a><a href="lien-he.html">Liên hệ tư vấn</a></nav><div class="hot">Hotline<b data-t="site.hotline">028 0000 0000</b></div></div></header>
 
 <main id="top">
-<div class="hero" aria-roledescription="carousel" aria-label="Giới thiệu nổi bật">
-<div class="slide on" data-img="home.slide1"><div class="w"><p data-t="home.t1" class="k">EPC ĐIỆN MẶT TRỜI</p><h1 data-t="home.t2">Chuyển đổi năng lượng, thành kết quả tại hiện trường.</h1><p data-t="home.t3" class="d">Một đội phụ trách từ khảo sát mặt bằng, giấy phép, thiết kế, mua sắm, thi công đến vận hành sau khi hoàn thành.</p><div class="btns"><a data-t="home.t4" class="btn g" href="#linh-vuc">Xem lĩnh vực hoạt động</a><a data-t="home.t5" class="btn o" href="#lien-he">Tư vấn dự án</a></div></div></div>
-<div class="slideNone" data-img="home.slide2"><div class="w"><p data-t="home.t6" class="k">ESS · QUẢN LÝ NĂNG LƯỢNG</p><h2 data-t="home.t7">Lưu trữ, phân phối, dùng khi cần.</h2><p data-t="home.t8" class="d">Chúng tôi xem xét cả chi phí điện giờ cao điểm lẫn điều kiện lưới để thiết kế dung lượng và cách vận hành ESS.</p><div class="btns"><a data-t="home.t9" class="btn g" href="#linh-vuc">Xem mảng ESS</a><a data-t="home.t10" class="btn o" href="#du-an">Xem dự án</a></div></div></div>
-<div class="slideNone" data-img="home.slide3"><div class="w"><p data-t="home.t11" class="k">THIẾT BỊ MÔI TRƯỜNG</p><h2 data-t="home.t12">Giảm phát thải, tái sử dụng tài nguyên.</h2><p data-t="home.t13" class="d">Hệ thống xử lý khí thải, nước và tuần hoàn tài nguyên được thiết kế theo công nghệ phù hợp, thử nghiệm hiệu suất rồi mới bàn giao.</p><div class="btns"><a data-t="home.t14" class="btn g" href="#linh-vuc">Xem thiết bị xanh</a><a data-t="home.t15" class="btn o" href="#lien-he">Tư vấn dự án</a></div></div></div>
-<div class="slideNone" data-img="home.slide4"><div class="w"><p data-t="home.t16" class="k">TƯ VẤN MÔI TRƯỜNG</p><h2 data-t="home.t17">Bằng dữ liệu đo đạc, chuẩn bị hồ sơ giấy phép.</h2><p data-t="home.t18" class="d">Từ đo đạc, phân tích hiện trường đến báo cáo đánh giá tác động, chúng tôi xác định lộ trình giấy phép trước, theo tiến độ dự án.</p><div class="btns"><a data-t="home.t19" class="btn g" href="#linh-vuc">Xem tư vấn môi trường</a><a data-t="home.t20" class="btn o" href="#lien-he">Tư vấn dự án</a></div></div></div>
-<div class="w ctl"><button type="button" class="a" id="pv" aria-label="Slide trước">‹</button><button type="button" class="a" id="nx" aria-label="Slide sau">›</button><div class="dots" id="dots"></div></div>
-</div>
+<div class="banner" data-img="home.banner"><div class="w"><p data-t="home.t1" class="k">EPC ĐIỆN MẶT TRỜI</p><h1 data-t="home.t2">Chuyển đổi năng lượng, thành kết quả tại hiện trường.</h1><p data-t="home.t3" class="d">Một đội phụ trách từ khảo sát mặt bằng, giấy phép, thiết kế, mua sắm, thi công đến vận hành sau khi hoàn thành.</p><div class="btns"><a data-t="home.t4" class="btn g" href="#linh-vuc">Xem lĩnh vực hoạt động</a><a data-t="home.t5" class="btn o" href="#lien-he">Tư vấn dự án</a></div></div></div>
 
 <section id="linh-vuc"><div class="w">
 <div class="hd"><p data-t="home.t21" class="k">LĨNH VỰC HOẠT ĐỘNG</p><h2 data-t="home.t22">Năng lượng và môi trường, <em>sáu lĩnh vực</em> trong một đội</h2><p data-t="home.t23">Từ thiết bị phát điện, lưu trữ đến giảm phát thải và giấy phép. Chọn lĩnh vực phù hợp với điều kiện dự án của bạn.</p></div>
@@ -199,10 +198,7 @@ a.logo img{height:40px;width:auto;display:block}
 
 <script>
 (function(){
-var s=[].slice.call(document.querySelectorAll('.slide')),d=document.getElementById('dots'),i=0,b=[];
-s.forEach(function(_,k){var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Slide '+(k+1));x.onclick=function(){go(k)};d.appendChild(x);b.push(x)});
-function go(n){i=(n+s.length)%s.length;s.forEach(function(e,k){e.classList.toggle('on',k===i);b[k].setAttribute('aria-current',k===i)})}
-document.getElementById('pv').onclick=function(){go(i-1)};document.getElementById('nx').onclick=function(){go(i+1)};go(0);
+
 
 var J=[['EPC điện mặt trời','Điện mặt trời mái nhà và ESS cho khu công nghiệp','Đồng Nai · Hoàn thành 2025','2,4 MW / 4,8 MWh','Gộp bảy nhà máy có kết cấu mái khác nhau thành một dự án. Từng mái được kiểm tra tải trọng riêng, điểm đấu nối lưới gom về một vị trí.'],
 ['EPC điện mặt trời','Nhà máy điện mặt trời mặt đất','Khánh Hòa · Hoàn thành 2024','9,8 MW','Xử lý độ dốc và thoát nước trước, bố trí các dãy tấm pin không bị bóng che. Sau nghiệm thu có báo cáo so sánh sản lượng 1 năm với thiết kế.'],

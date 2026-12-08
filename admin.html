@@ -75,7 +75,7 @@ legend{font-weight:700;padding:0 8px}
 <p id="st" role="status"></p>
 <p id="who"></p>
 
-<div class="tabsb" id="tabs" hidden><button class="tb" id="tb1" type="button" aria-current="true">Bài viết và người dùng</button><button class="tb" id="tb2" type="button" aria-current="false">Chỉnh sửa trang</button></div>
+<div class="tabsb" id="tabs" hidden><button class="tb" id="tb1" type="button" aria-current="true">Bài viết và người dùng</button><button class="tb" id="tb2" type="button" aria-current="false">Chỉnh sửa trang</button><button class="tb" id="tb3" type="button" aria-current="false">Banner ảnh</button></div>
 <div id="tpost" hidden>
 <div class="grid" id="ed">
 <div class="card" style="margin:0">
@@ -119,6 +119,11 @@ legend{font-weight:700;padding:0 8px}
 </div>
 </div>
 </div>
+<div id="bp" hidden>
+<div class="pbar"><div><b>Banner ảnh trang chủ</b><div class="mut" style="margin:0">Thêm nhiều ảnh để chạy thành slide. Mỗi ảnh có thể kèm chữ và liên kết. Kích thước khuyên dùng 1920 × 720 px (ngang).</div></div><div class="btns"><button class="btn s" id="bad" type="button">+ Thêm ảnh</button><button class="btn" id="bsv" type="button">Lưu banner</button></div></div>
+<p id="dirtyb" class="mut"></p>
+<div id="bl"></div>
+</div>
 <div id="pe" hidden>
 <div class="pbar">
 <label>Chọn trang cần sửa<select id="pg"></select></label>
@@ -155,7 +160,7 @@ function gh(path,m,body){return fetch('https://api.github.com/'+path,{method:m||
 function rp(){return 'repos/'+encodeURIComponent(cfg.o)+'/'+encodeURIComponent(cfg.r)}
 function getF(path){return gh(rp()+'/contents/'+path+'?ref='+encodeURIComponent(cfg.b)).then(function(r){if(r.status===404)return null;if(r.status===401)throw new Error('Token không đúng hoặc đã hết hạn.');if(!r.ok)throw new Error('Lỗi '+r.status+' khi đọc '+path+'. Kiểm tra tên repository và quyền của token.');return r.json()})}
 function put(path,obj,sha,msg){var b={message:msg,content:b64(JSON.stringify(obj,null,2)+'\n'),branch:cfg.b};if(sha)b.sha=sha;
-return gh(rp()+'/contents/'+path,'PUT',b).then(function(r){if(r.status===409||r.status===422)throw new Error('Tệp đã bị thay đổi ở nơi khác. Hãy tải lại trang và kết nối lại.');if(r.status===403||r.status===404)throw new Error('Token không có quyền ghi (Contents: Read and write).');if(!r.ok)throw new Error('Lỗi '+r.status+'.');return r.json()}).then(function(j){return j.content.sha})}
+return gh(rp()+'/contents/'+path,'PUT',b).then(function(r){if(r.status===409||r.status===422)throw new Error('Tệp đã bị thay đổi ở nơi khác. Hãy tải lại trang và kết nối lại.');if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){throw new Error((r.status===403||r.status===404?'Token không có quyền ghi (Contents: Read and write). ':'Lỗi '+r.status+'. ')+(j.message||''))});return r.json()}).then(function(j){return j.content.sha})}
 function savePosts(msg){say('Đang lưu...');return put('posts.json',posts,psha,msg).then(function(s){psha=s;say('Đã lưu. Trang web sẽ cập nhật sau khoảng 1 đến 2 phút.')})}
 function saveCats(msg){say('Đang lưu...');return put('categories.json',cats,csha,msg).then(function(s){csha=s;say('Đã lưu chuyên mục. Trang web sẽ cập nhật sau khoảng 1 đến 2 phút.')})}
 function saveUsers(msg){say('Đang lưu...');return put('users.json',users,ush,msg).then(function(s){ush=s;say('Đã lưu danh sách người dùng.')})}
@@ -195,12 +200,12 @@ bt.type='button';bt.className='btn sm s';bt.textContent='Xóa';bt.onclick=functi
 li.appendChild(sp);li.appendChild(sl);li.appendChild(bt);u.appendChild(li)})}
 $('cn').onclick=function(){cfg={o:$('o').value.trim(),r:$('r').value.trim(),b:$('b').value.trim()||'main',t:$('t').value.trim()};
 if(!cfg.o||!cfg.r||!cfg.t){say('Hãy nhập đủ tài khoản, repository và token.',1);return}
-say('Đang kết nối...');$('tabs').hidden=true;$('tpost').hidden=true;$('pe').hidden=true;doc=null;edits={};
+say('Đang kết nối...');$('tabs').hidden=true;$('tpost').hidden=true;$('pe').hidden=true;$('bp').hidden=true;doc=null;edits={};
 gh('user').then(function(r){if(r.status===401)throw new Error('Token không đúng hoặc đã hết hạn.');if(!r.ok)throw new Error('Lỗi '+r.status+' khi kiểm tra tài khoản.');return r.json()}).then(function(u){me={login:u.login};
-return Promise.all([getF('users.json'),getF('categories.json'),getF('posts.json'),getF('site.json')])}).then(function(r){
+return Promise.all([getF('users.json'),getF('categories.json'),getF('posts.json'),getF('site.json'),getF('banner.json')])}).then(function(r){
 users=r[0]?JSON.parse(unb64(r[0].content)):[];ush=r[0]?r[0].sha:null;
 cats=r[1]?JSON.parse(unb64(r[1].content)):JSON.parse(JSON.stringify(DEF));csha=r[1]?r[1].sha:null;
-posts=r[2]?JSON.parse(unb64(r[2].content)):[];psha=r[2]?r[2].sha:null;site=r[3]?JSON.parse(unb64(r[3].content)):{};ssha=r[3]?r[3].sha:null;
+posts=r[2]?JSON.parse(unb64(r[2].content)):[];psha=r[2]?r[2].sha:null;site=r[3]?JSON.parse(unb64(r[3].content)):{};ssha=r[3]?r[3].sha:null;bn=r[4]?JSON.parse(unb64(r[4].content)):[];bsha=r[4]?r[4].sha:null;
 posts.forEach(function(p){if(!isSys(p.category)&&!cats.some(function(c){return c.id===p.category}))cats.push({id:p.category,name:p.category})});
 var rec=users.filter(function(x){return x.login.toLowerCase()===me.login.toLowerCase()})[0];
 me.role=me.login.toLowerCase()===cfg.o.toLowerCase()?'root':(rec&&ROLE[rec.role]?rec.role:'');
@@ -250,7 +255,7 @@ var site={},ssha=null,defs={},kinds={},edits={},imgs={},doc=null;
 var PAGES=[['index.html','Trang chủ'],['gioi-thieu.html','Giới thiệu › Lời chào'],['lich-su.html','Giới thiệu › Lịch sử'],['chung-nhan.html','Giới thiệu › Chứng nhận · đăng ký'],['chi-duong.html','Giới thiệu › Chỉ đường'],['linh-vuc.html','Lĩnh vực hoạt động'],['du-an.html','Dự án'],['tin-tuc.html','Tin tức'],['lien-he.html','Liên hệ tư vấn'],['@site','Thông tin chung (logo, hotline, chân trang)']];
 var SL={'site.promo':'Thanh ưu đãi trên cùng','site.promoLink':'Chữ liên kết của thanh ưu đãi','site.name':'Tên công ty (hiện khi chưa có logo)','site.hotline':'Số hotline','site.footer1':'Giới thiệu ngắn ở chân trang','site.footer2':'Thông tin liên hệ ở chân trang (mỗi dòng một thông tin)','site.footer3':'Dòng pháp lý ở chân trang'};
 var TL={H1:'Tiêu đề lớn',H2:'Tiêu đề',H3:'Tiêu đề nhỏ',P:'Đoạn văn',A:'Chữ trên nút',B:'Chữ đậm',SPAN:'Dòng chữ',SMALL:'Ghi chú nhỏ',DT:'Tên thông tin',DD:'Giá trị'};
-function showTab(t){var p=t==='page';$('tpost').hidden=p;$('pe').hidden=!p;$('tb1').setAttribute('aria-current',!p);$('tb2').setAttribute('aria-current',p);if(p&&!doc)loadPE()}
+function showTab(t){var p=t==='page',b=t==='banner';$('tpost').hidden=p||b;$('pe').hidden=!p;$('bp').hidden=!b;$('tb1').setAttribute('aria-current',!p&&!b);$('tb2').setAttribute('aria-current',p);$('tb3').setAttribute('aria-current',b);if(p&&!doc)loadPE();if(b)renderB()}
 function mini(el){var o='';[].forEach.call(el.childNodes,function(n){if(n.nodeType===3)o+=n.nodeValue.replace(/\s+/g,' ');else if(n.nodeName==='BR')o=o.replace(/ $/,'')+'\n';else if(n.nodeName==='EM')o+='*'+n.textContent.replace(/\s+/g,' ')+'*'});return o.split('\n').map(function(x){return x.trim()}).join('\n').trim()}
 function cv(k){return k in edits?edits[k]:(typeof site[k]==='string'?site[k]:(defs[k]||''))}
 function dirtyPE(){var n=Object.keys(edits).length;$('dirtyp').textContent=n?'Có '+n+' thay đổi chưa lưu.':''}
@@ -265,7 +270,7 @@ var b1=document.createElement('button');b1.type='button';b1.className='btn sm';b
 var b2=document.createElement('button');b2.type='button';b2.className='btn sm s';b2.textContent='Xóa ảnh';b2.onclick=function(){edits[k]='';show();dirtyPE()};
 fi.onchange=function(){var f=fi.files[0];if(!f)return;say('Đang tải ảnh lên...');var logo=k==='site.logo';
 prep(f,logo?600:(/\.fig$/.test(k)?1200:1920),logo).then(function(o){var p='uploads/'+Date.now()+'-'+slugF(f.name.replace(/\.[^.]+$/,''))+'.'+o.ext;
-return gh(rp()+'/contents/'+p,'PUT',{message:'Tải ảnh: '+f.name,content:o.data.split(',')[1],branch:cfg.b}).then(function(r){if(!r.ok)throw new Error('Không tải được ảnh (lỗi '+r.status+'). Kiểm tra quyền Contents của token.');imgs[p]=o.data;edits[k]=p;show();dirtyPE();say('Đã tải ảnh lên. Bấm Lưu thay đổi để áp dụng.')})}).catch(function(e){say(e.message,1)});fi.value=''};
+return gh(rp()+'/contents/'+p,'PUT',{message:'Tải ảnh: '+f.name,content:o.data.split(',')[1],branch:cfg.b}).then(function(r){if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){throw new Error('Không tải được ảnh (lỗi '+r.status+(j.message?': '+j.message:'')+'). Kiểm tra quyền Contents: Read and write của token.')});imgs[p]=o.data;edits[k]=p;show();dirtyPE();say('Đã tải ảnh lên. Bấm Lưu thay đổi để áp dụng.')})}).catch(function(e){say(e.message,1)});fi.value=''};
 var bt=document.createElement('div');bt.className='btns';bt.appendChild(b1);bt.appendChild(b2);d.appendChild(l);d.appendChild(pv);d.appendChild(bt);d.appendChild(fi);show();return d}
 function txtField(k,lab){var d=document.createElement('div'),l=document.createElement('label'),def=defs[k]||'',multi=def.length>70||def.indexOf('\n')>-1||cv(k).length>70,e=document.createElement(multi?'textarea':'input');
 l.textContent=lab;if(multi)e.rows=Math.min(8,Math.max(3,Math.ceil(def.length/70)));e.value=cv(k);e.oninput=function(){edits[k]=e.value;dirtyPE()};l.appendChild(e);
@@ -288,6 +293,32 @@ $('tb1').onclick=function(){showTab('post')};$('tb2').onclick=function(){showTab
 $('svp').onclick=function(){if(!canPub()){say('Bạn không có quyền chỉnh sửa trang.',1);return}if(!Object.keys(edits).length){say('Chưa có thay đổi nào.',1);return}
 var snap=JSON.stringify(site);Object.keys(edits).forEach(function(k){var v=edits[k];if(kinds[k]==='img'){if(v)site[k]=v;else delete site[k]}else{if(v===(defs[k]||''))delete site[k];else site[k]=v}});
 say('Đang lưu...');put('site.json',site,ssha,'Cập nhật nội dung trang web').then(function(x){ssha=x;edits={};dirtyPE();say('Đã lưu. Trang web sẽ cập nhật sau khoảng 1 đến 2 phút.');renderPE()}).catch(function(e){site=JSON.parse(snap);say(e.message,1)})};
+
+var bn=[],bsha=null;
+var LK=/^(https?:\/\/[^\s"'<>]+|[\w\-.\/]+\.html(#[\w-]*)?|#[\w-]+|tel:[+\d\s]+|mailto:[^\s"'<>]+)$/i;
+function bmark(){$('dirtyb').textContent='Có thay đổi chưa lưu.'}
+function mkE(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function upImg(f,max){return prep(f,max,false).then(function(o){var p='uploads/'+Date.now()+'-'+slugF(f.name.replace(/\.[^.]+$/,''))+'.'+o.ext;
+return gh(rp()+'/contents/'+p,'PUT',{message:'Tải ảnh: '+f.name,content:o.data.split(',')[1],branch:cfg.b}).then(function(r){if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){throw new Error('Không tải được ảnh (lỗi '+r.status+(j.message?': '+j.message:'')+'). Kiểm tra quyền Contents: Read and write của token.')});imgs[p]=o.data;return p})})}
+function bField(lab,s,k,multi){var l=mkE('label');l.textContent=lab;var e=document.createElement(multi?'textarea':'input');if(multi)e.rows=2;else e.type='text';e.value=s[k]||'';e.oninput=function(){s[k]=e.value;bmark()};l.appendChild(e);return l}
+function renderB(){var box=$('bl');box.innerHTML='';if(!bn.length){box.textContent='Chưa có ảnh nào, trang chủ đang dùng banner chữ mặc định. Bấm + Thêm ảnh để tạo slide ảnh.';return}
+bn.forEach(function(s,i){var fs=mkE('fieldset'),pv=mkE('img','pv'),fi=document.createElement('input'),wrap=mkE('div','f'),bt=mkE('div','btns');fs.appendChild(mkE('legend','','Ảnh '+(i+1)));pv.alt='';if(s.image)pv.src=imgs[s.image]||s.image;else pv.hidden=true;
+fi.type='file';fi.accept='image/*';fi.hidden=true;
+var b1=mkE('button','btn sm','Chọn ảnh từ máy'),up=mkE('button','btn sm s','↑ Lên'),dn=mkE('button','btn sm s','↓ Xuống'),rm=mkE('button','btn sm s','Xóa ảnh này');
+b1.type=up.type=dn.type=rm.type='button';
+b1.onclick=function(){fi.click()};
+fi.onchange=function(){var f=fi.files[0];if(!f)return;say('Đang tải ảnh lên...');upImg(f,1920).then(function(p){s.image=p;bmark();say('Đã tải ảnh lên. Bấm Lưu banner để áp dụng.');renderB()}).catch(function(e){say(e.message,1)});fi.value=''};
+up.onclick=function(){if(i>0){var t=bn[i-1];bn[i-1]=bn[i];bn[i]=t;bmark();renderB()}};
+dn.onclick=function(){if(i<bn.length-1){var t=bn[i+1];bn[i+1]=bn[i];bn[i]=t;bmark();renderB()}};
+rm.onclick=function(){if(confirm('Xóa ảnh này khỏi banner?')){bn.splice(i,1);bmark();renderB()}};
+[b1,up,dn,rm].forEach(function(b){bt.appendChild(b)});wrap.appendChild(pv);wrap.appendChild(bt);wrap.appendChild(fi);fs.appendChild(wrap);
+fs.appendChild(bField('Tiêu đề trên ảnh (tùy chọn)',s,'title'));fs.appendChild(bField('Dòng mô tả (tùy chọn)',s,'text',1));fs.appendChild(bField('Chữ trên nút (tùy chọn)',s,'btn'));fs.appendChild(bField('Liên kết khi bấm vào ảnh (tùy chọn, ví dụ https://... hoặc lien-he.html)',s,'link'));
+box.appendChild(fs)})}
+$('tb3').onclick=function(){showTab('banner')};
+$('bad').onclick=function(){bn.push({id:'b'+Date.now(),image:'',title:'',text:'',btn:'',link:''});bmark();renderB()};
+$('bsv').onclick=function(){if(!canPub()){say('Bạn không có quyền chỉnh sửa banner.',1);return}
+for(var i=0;i<bn.length;i++){var s=bn[i];if(!s.image){say('Ảnh '+(i+1)+' chưa có hình. Hãy chọn ảnh hoặc xóa mục này.',1);return}s.link=(s.link||'').trim();if(s.link&&!LK.test(s.link)){say('Liên kết của ảnh '+(i+1)+' không hợp lệ. Dùng địa chỉ https://..., tên trang như lien-he.html, hoặc #mục.',1);return}}
+say('Đang lưu...');put('banner.json',bn,bsha,'Cập nhật banner trang chủ').then(function(x){bsha=x;$('dirtyb').textContent='';say('Đã lưu banner. Trang chủ cập nhật sau khoảng 1 đến 2 phút.')}).catch(function(e){say(e.message,1)})};
 try{var t=sessionStorage.getItem('cms_t');if(t)$('t').value=t}catch(e){}
 })();
 </script>

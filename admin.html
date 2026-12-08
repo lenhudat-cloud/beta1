@@ -120,7 +120,7 @@ legend{font-weight:700;padding:0 8px}
 </div>
 </div>
 <div id="bp" hidden>
-<div class="pbar"><div><b>Banner ảnh trang chủ</b><div class="mut" style="margin:0">Thêm nhiều ảnh để chạy thành slide. Mỗi ảnh có thể kèm chữ và liên kết. Kích thước khuyên dùng 1920 × 720 px (ngang).</div></div><div class="btns"><button class="btn s" id="bad" type="button">+ Thêm ảnh</button><button class="btn" id="bsv" type="button">Lưu banner</button></div></div>
+<div class="pbar"><div><b>Banner ảnh trang chủ</b><div class="mut" style="margin:0">Thêm nhiều ảnh để chạy thành slide (cần từ 2 ảnh trở lên mới có nút chuyển ảnh). Mỗi ảnh có thể kèm chữ và liên kết. Khung banner tự co theo tỉ lệ ảnh đầu tiên và vừa cả máy tính lẫn điện thoại; nên dùng ảnh ngang, các ảnh cùng tỉ lệ.</div></div><div class="btns"><button class="btn s" id="bad" type="button">+ Thêm ảnh</button><button class="btn" id="bsv" type="button">Lưu banner</button></div></div>
 <p id="dirtyb" class="mut"></p>
 <div id="bl"></div>
 </div>
@@ -313,7 +313,7 @@ dn.onclick=function(){if(i<bn.length-1){var t=bn[i+1];bn[i+1]=bn[i];bn[i]=t;bmar
 rm.onclick=function(){if(confirm('Xóa ảnh này khỏi banner?')){bn.splice(i,1);bmark();renderB()}};
 [b1,up,dn,rm].forEach(function(b){bt.appendChild(b)});wrap.appendChild(pv);wrap.appendChild(bt);wrap.appendChild(fi);fs.appendChild(wrap);
 fs.appendChild(bField('Tiêu đề trên ảnh (tùy chọn)',s,'title'));fs.appendChild(bField('Dòng mô tả (tùy chọn)',s,'text',1));fs.appendChild(bField('Chữ trên nút (tùy chọn)',s,'btn'));fs.appendChild(bField('Liên kết khi bấm vào ảnh (tùy chọn, ví dụ https://... hoặc lien-he.html)',s,'link'));
-box.appendChild(fs)})}
+box.appendChild(fs)});if(bn.length===1)box.appendChild(mkE('p','mut','Hiện mới có 1 ảnh nên banner chưa có nút chuyển. Bấm + Thêm ảnh để thêm ảnh thứ hai.'))}
 $('tb3').onclick=function(){showTab('banner')};
 $('bad').onclick=function(){bn.push({id:'b'+Date.now(),image:'',title:'',text:'',btn:'',link:''});bmark();renderB()};
 $('bsv').onclick=function(){if(!canPub()){say('Bạn không có quyền chỉnh sửa banner.',1);return}
